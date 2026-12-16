@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIVORA AI</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --accent: #3b82f6; }
+    .light { --bg: #f8fafc; --card: #e2e8f0; --text: #0f172a; --accent: #2563eb; }
+    body { margin: 0; font-family: sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--card); }
+    button { background: var(--accent); color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+    .icon-btn { background: transparent; color: var(--text); font-size: 18px; }
+    #chat-box { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { padding: 10px 14px; border-radius: 12px; max-width: 80%; background: var(--card); }
+    .user { align-self: flex-end; background: var(--accent); color: white; }
+    .input-bar { display: flex; gap: 8px; padding: 10px; background: var(--card); }
+    input[type="text"] { flex: 1; padding: 10px; border-radius: 8px; border: none; outline: none; }
+    nav { display: flex; justify-content: space-around; padding: 10px 0; background: var(--card); border-top: 1px solid #334155; }
+    #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+    .modal-content { background: var(--card); padding: 20px; border-radius: 12px; width: 85%; max-width: 360px; }
+    select, textarea { width: 100%; margin: 6px 0 12px; padding: 8px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <button class="icon-btn" onclick="toggleModal()">⚙</button>
+      <strong>AIVORA AI</strong>
+    </div>
+    <div>
+      <button onclick="clearChat()">+ New chat</button>
+      <button class="icon-btn" onclick="document.body.classList.toggle('light')">◐</button>
+    </div>
+  </header>
+
+  <div id="chat-box">
+    <div class="msg">Hello! Welcome to AIVORA AI. How can I help you today?</div>
+  </div>
+
+  <div class="input-bar">
+    <button class="icon-btn">＋</button>
+    <input type="text" id="user-input" placeholder="Ask AIVORA AI..." />
+    <button class="icon-btn">🎤</button>
+    <button onclick="sendMessage()">➤</button>
+  </div>
+
+  <nav>
+    <button class="icon-btn">🏠 Home</button>
+    <button class="icon-btn">💬 Ask AI</button>
+    <button class="icon-btn">📷 Scan</button>
+    <button class="icon-btn">🎓 Study</button>
+    <button class="icon-btn">👤 Profile</button>
+  </nav>
+
+  <!-- Personalize Modal -->
+  <div id="modal">
+    <div class="modal-content">
+      <h3>Personalize</h3>
+      <label>Personality</label>
+      <select id="personality">
+        <option>Friendly</option><option>Professional</option><option>Teacher</option><option>Creative</option>
+      </select>
+      <label>Response style</label>
+      <select id="style">
+        <option>Balanced</option><option>Short</option><option>Detailed</option>
+      </select>
+      <label>Preferred language</label>
+      <select id="lang">
+        <option>Auto-detect</option><option>English</option><option>తెలుగు</option><option>हिन्दी</option><option>Roman Telugu</option>
+      </select>
+      <label>Memory notes</label>
+      <textarea id="memory" rows="2" placeholder="AIVORA uses these notes in every chat..."></textarea>
+      <button onclick="clearChat()" style="background:#ef4444;">Delete all chats</button>
+      <button onclick="toggleModal()">Done</button>
+    </div>
+  </div>
+
+  <script>
+    function toggleModal() {
+      const m = document.getElementById('modal');
+      m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+    }
+    function clearChat() {
+      document.getElementById('chat-box').innerHTML = '<div class="msg">New chat started.</div>';
+    }
+    function sendMessage() {
+      const input = document.getElementById('user-input');
+      if (!input.value.trim()) return;
+      const box = document.getElementById('chat-box');
+      box.innerHTML += `<div class="msg user">${input.value}</div>`;
+      const tone = document.getElementById('personality').value;
+      const lang = document.getElementById('lang').value;
+      setTimeout(() => {
+        box.innerHTML += `<div class="msg">[${tone} | ${lang}]: Connect an AI API key to generate live answers!</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 400);
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
