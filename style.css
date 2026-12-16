@@ -1,0 +1,17 @@
+
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --accent: #3b82f6; }
+    .light { --bg: #f8fafc; --card: #e2e8f0; --text: #0f172a; --accent: #2563eb; }
+    body { margin: 0; font-family: sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--card); }
+    button { background: var(--accent); color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+    .icon-btn { background: transparent; color: var(--text); font-size: 18px; }
+    #chat-box { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { padding: 10px 14px; border-radius: 12px; max-width: 80%; background: var(--card); }
+    .user { align-self: flex-end; background: var(--accent); color: white; }
+    .input-bar { display: flex; gap: 8px; padding: 10px; background: var(--card); }
+    input[type="text"] { flex: 1; padding: 10px; border-radius: 8px; border: none; outline: none; }
+    nav { display: flex; justify-content: space-around; padding: 10px 0; background: var(--card); border-top: 1px solid #334155; }
+    #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+    .modal-content { background: var(--card); padding: 20px; border-radius: 12px; width: 85%; max-width: 360px; }
+    select, textarea { width: 100%; margin: 6px 0 12px; padding: 8px; border-radius: 6px; }
+  
