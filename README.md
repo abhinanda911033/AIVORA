@@ -1,0 +1,2 @@
+# AIVORA
+Personalized Study Planner
